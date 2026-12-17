@@ -27,12 +27,7 @@ const getTestName = (rootFolder, line) => {
   )
 }
 
-const getAllTestsInternal = async (
-  allTests,
-  seenHashes,
-  rootFolder,
-  folder,
-) => {
+const getAllTestsInternal = async (allTests, seenHashes, rootFolder, folder) => {
   const dirents = await readdir(folder, { withFileTypes: true })
   for (const dirent of dirents) {
     const filePath = `${folder}/${dirent.name}`
@@ -71,11 +66,9 @@ const main = async () => {
   process.chdir(`${root}/.tmp/babel-transform-react-jsx`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/babel-transform-react-jsx/packages/babel-plugin-transform-react-jsx/test/fixtures`,
-    `${root}/.tmp/babel-jsx-cases`,
-    { recursive: true },
-  )
+  await cp(`${root}/.tmp/babel-transform-react-jsx/packages/babel-plugin-transform-react-jsx/test/fixtures`, `${root}/.tmp/babel-jsx-cases`, {
+    recursive: true,
+  })
   const allTests = await getAllTests(`${root}/.tmp/babel-jsx-cases`)
   for (const test of allTests) {
     await copyFile(test.filePath, test.destinationPath)
